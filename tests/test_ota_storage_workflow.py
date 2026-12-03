@@ -49,6 +49,7 @@ class OtaStorageWorkflowTests(unittest.TestCase):
             with self.subTest(stage=stage):
                 self.assertIn("reset_artifact_id != ''", step['if'])
                 self.assertIn('reset_artifact_id', step['with']['artifact-ids'])
+                self.assertEqual(step['with']['merge-multiple'], 'true')
                 self.assertIn('reset_run_id', step['with']['run-id'])
                 self.assertEqual(step['with']['github-token'], '${{ github.token }}')
                 self.assertEqual(step['with']['path'], '${{ env.WORK }}/storage-backup')

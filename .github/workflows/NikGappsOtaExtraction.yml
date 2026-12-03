@@ -408,6 +408,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.device.outputs.reset_artifact_id }}
+          merge-multiple: true
           run-id: ${{ steps.device.outputs.reset_run_id }}
           github-token: ${{ github.token }}
           path: ${{ env.WORK }}/storage-backup
@@ -499,6 +500,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.beta.outputs.reset_artifact_id }}
+          merge-multiple: true
           run-id: ${{ steps.beta.outputs.reset_run_id }}
           github-token: ${{ github.token }}
           path: ${{ env.WORK }}/storage-backup
