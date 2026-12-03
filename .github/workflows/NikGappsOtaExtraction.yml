@@ -262,7 +262,7 @@ jobs:
 
       - name: Save extracted OTA and checksum
         if: inputs.save_extraction && !inputs.regenerate_reports && steps.preflight.outputs.completed != 'true' && steps.resume.outputs.completed != 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: nikgapps-ota-${{ inputs.device || 'kodiak' }}-${{ github.run_id }}
           path: ${{ runner.temp }}/nikgapps-ota/artifacts/*
@@ -272,7 +272,7 @@ jobs:
 
       - name: Save extraction and source-selection reports
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: nikgapps-ota-reports-${{ github.run_id }}
           path: ${{ runner.temp }}/nikgapps-ota/reports/*
@@ -395,7 +395,7 @@ jobs:
       - name: Save full device rollback before resetting history
         id: device_backup
         if: steps.device.outputs.reset_needed == 'true' && steps.device.outputs.reset_artifact_id == ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ota-storage-rollback-device-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.WORK }}/storage-backup/*
@@ -486,7 +486,7 @@ jobs:
       - name: Save full beta rollback before resetting history
         id: beta_backup
         if: steps.beta.outputs.reset_needed == 'true' && steps.beta.outputs.reset_artifact_id == ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ota-storage-rollback-beta-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.WORK }}/storage-backup/*
